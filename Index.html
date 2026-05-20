@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hadeera Naseeb — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F5F0;
+    --ink: #1A1714;
+    --green: #2A6B47;
+    --green-light: #E8F2EC;
+    --green-mid: #4A9966;
+    --stone: #8C8680;
+    --card: #FFFFFF;
+    --border: #E2DDD8;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 48px;
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.3px;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; letter-spacing: 0.5px;
+    text-transform: uppercase; color: var(--stone);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 60% 70% at 80% 40%, #D6EBE0 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 680px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green-light); color: var(--green);
+    font-size: 12px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; padding: 6px 14px;
+    border-radius: 100px; margin-bottom: 28px;
+  }
+  .hero-tag span { width: 6px; height: 6px; border-radius: 50%; background: var(--green-mid); display: block; }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(48px, 7vw, 78px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .hero h1 em { font-style: italic; color: var(--green); }
+  .hero-sub {
+    font-size: 18px; font-weight: 300; color: var(--stone);
+    max-width: 520px; margin-bottom: 40px; line-height: 1.7;
+  }
+  .hero-sub strong { color: var(--ink); font-weight: 500; }
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    background: var(--green); color: #fff;
+    padding: 14px 28px; border-radius: 6px;
+    font-size: 14px; font-weight: 600; letter-spacing: 0.3px;
+    text-decoration: none; transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: #1e5237; transform: translateY(-1px); }
+  .btn-outline {
+    border: 1.5px solid var(--border); color: var(--ink);
+    padding: 13px 28px; border-radius: 6px;
+    font-size: 14px; font-weight: 500;
+    text-decoration: none; transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--green); color: var(--green); }
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 60px;
+    padding-top: 40px; border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: var(--serif); font-size: 36px;
+    color: var(--green); line-height: 1;
+    letter-spacing: -1px;
+  }
+  .stat-label { font-size: 12px; color: var(--stone); margin-top: 4px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* SECTIONS */
+  section { padding: 96px 48px; }
+  .section-tag {
+    font-size: 11px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--green);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 48px);
+    letter-spacing: -1px; line-height: 1.15;
+    color: var(--ink); margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 16px; color: var(--stone);
+    max-width: 520px; line-height: 1.7; margin-bottom: 56px;
+  }
+
+  /* ABOUT */
+  .about { background: var(--card); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: start; max-width: 1100px;
+  }
+  .about-text p {
+    font-size: 16px; color: var(--stone);
+    line-height: 1.8; margin-bottom: 20px;
+  }
+  .about-text p strong { color: var(--ink); font-weight: 600; }
+  .about-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .pill {
+    background: var(--green-light); color: var(--green);
+    font-size: 12px; font-weight: 600; padding: 5px 12px;
+    border-radius: 100px; letter-spacing: 0.3px;
+  }
+  .about-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 16px; padding: 32px;
+  }
+  .about-card-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--stone); margin-bottom: 20px;
+  }
+  .about-fact { display: flex; flex-direction: column; margin-bottom: 20px; }
+  .about-fact-label { font-size: 11px; color: var(--stone); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 500; }
+  .about-fact-val { font-size: 15px; font-weight: 500; color: var(--ink); margin-top: 2px; }
+
+  /* SKILLS */
+  .skills { background: var(--bg); }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px; max-width: 1100px;
+  }
+  .skill-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--green-mid); transform: translateY(-3px); }
+  .skill-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--green-light); display: flex; align-items: center;
+    justify-content: center; font-size: 18px; margin-bottom: 16px;
+  }
+  .skill-card h3 { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-tag {
+    font-size: 11px; padding: 3px 9px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 100px; color: var(--stone); font-weight: 500;
+  }
+
+  /* EXPERIENCE */
+  .experience { background: var(--card); }
+  .exp-list { max-width: 780px; }
+  .exp-item {
+    display: grid; grid-template-columns: 140px 1fr;
+    gap: 32px; padding: 36px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:first-child { padding-top: 0; }
+  .exp-date { font-size: 12px; color: var(--stone); font-weight: 500; padding-top: 4px; line-height: 1.5; }
+  .exp-role { font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+  .exp-company {
+    font-size: 13px; color: var(--green); font-weight: 500;
+    margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+  }
+  .exp-badge {
+    font-size: 10px; padding: 2px 8px; background: var(--green-light);
+    color: var(--green); border-radius: 100px; font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 14px; color: var(--stone); line-height: 1.7;
+    padding: 3px 0 3px 16px; position: relative;
+  }
+  .exp-bullets li::before {
+    content: ""; position: absolute; left: 0; top: 12px;
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--green-mid);
+  }
+  .exp-bullets li strong { color: var(--ink); font-weight: 600; }
+
+  /* PROJECTS */
+  .projects { background: var(--bg); }
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px; max-width: 1100px;
+  }
+  .project-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+  .project-header {
+    padding: 28px 28px 0;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .project-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--green-light); display: flex;
+    align-items: center; justify-content: center; font-size: 20px;
+  }
+  .project-type {
+    font-size: 10px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--stone);
+  }
+  .project-body { padding: 20px 28px 28px; }
+  .project-body h3 { font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  .project-body p { font-size: 13px; color: var(--stone); line-height: 1.7; margin-bottom: 16px; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tech-tag {
+    font-size: 11px; padding: 3px 9px;
+    background: var(--green-light); color: var(--green);
+    border-radius: 100px; font-weight: 500;
+  }
+
+  /* CONTACT */
+  .contact {
+    background: var(--ink); color: #fff;
+    text-align: center; padding: 96px 48px;
+  }
+  .contact .section-tag { color: var(--green-mid); }
+  .contact .section-title { color: #fff; margin-bottom: 12px; }
+  .contact-sub { font-size: 16px; color: #8C9990; max-width: 480px; margin: 0 auto 40px; line-height: 1.7; }
+  .contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
+  .contact-link {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    color: #fff; padding: 12px 22px; border-radius: 8px;
+    font-size: 14px; font-weight: 500; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.13); }
+  .open-to {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  }
+  .open-badge {
+    font-size: 12px; font-weight: 500; padding: 6px 16px;
+    border-radius: 100px; background: rgba(42,107,71,0.3);
+    color: #7ECBA0; border: 1px solid rgba(42,107,71,0.5);
+  }
+
+  /* FOOTER */
+  footer {
+    background: #111; color: #555;
+    text-align: center; padding: 24px 48px;
+    font-size: 12px; border-top: 1px solid #222;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag    { animation: fadeUp 0.5s ease both; }
+  .hero h1     { animation: fadeUp 0.5s 0.1s ease both; }
+  .hero-sub    { animation: fadeUp 0.5s 0.2s ease both; }
+  .hero-cta    { animation: fadeUp 0.5s 0.3s ease both; }
+  .hero-stats  { animation: fadeUp 0.5s 0.4s ease both; }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero, section { padding: 80px 24px; }
+    .hero { padding-top: 100px; }
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    .exp-item { grid-template-columns: 1fr; gap: 8px; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+    .contact { padding: 72px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Hadeera Naseeb</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag"><span></span> Open to Remote Opportunities</div>
+    <h1>Turning ideas into <em>structured execution.</em></h1>
+    <p class="hero-sub">
+      <strong>Project Manager & Data Analyst</strong> with 3+ years delivering cross-functional projects in tech. Agile-certified. Engineering-trained. Impact-focused.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Let's Connect →</a>
+      <a href="#experience" class="btn-outline">View My Work</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">95%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div>
+        <div class="stat-num">20%</div>
+        <div class="stat-label">Productivity Gained</div>
+      </div>
+      <div>
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">30%</div>
+        <div class="stat-label">Task Visibility Boost</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-tag">About</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2 class="section-title">Engineer by training.<br>Manager by instinct.</h2>
+      <p>I'm a Mechatronics Engineering graduate from UET Lahore who found her edge at the intersection of <strong>systems thinking, data, and people</strong>.</p>
+      <p>My work lives where engineering precision meets business impact — managing cross-functional teams, shipping projects on time, and using data to make smarter decisions.</p>
+      <p>Currently deepening expertise in <strong>AI, automation, and scalable project delivery</strong> for remote-first tech companies in US and UK markets.</p>
+      <div class="about-pills">
+        <span class="pill">Agile Practitioner</span>
+        <span class="pill">PMP Certified</span>
+        <span class="pill">Remote-Ready</span>
+        <span class="pill">Data-Driven</span>
+        <span class="pill">B.Sc. Mechatronics</span>
+      </div>
+    </div>
+    <div>
+      <div class="about-card">
+        <div class="about-card-title">Quick Facts</div>
+        <div class="about-fact">
+          <span class="about-fact-label">Location</span>
+          <span class="about-fact-val">Lahore, Pakistan · Remote OK</span>
+        </div>
+        <div class="about-fact">
+          <span class="about-fact-label">Education</span>
+          <span class="about-fact-val">B.Sc. Mechatronics & Control Engineering, UET '24</span>
+        </div>
+        <div class="about-fact">
+          <span class="about-fact-label">Focus Areas</span>
+          <span class="about-fact-val">Project Management · Data Analytics · AI Ops</span>
+        </div>
+        <div class="about-fact">
+          <span class="about-fact-label">Certifications</span>
+          <span class="about-fact-val">PMP (Simplilearn) · Business Analysis (Coursera)</span>
+        </div>
+        <div class="about-fact" style="margin-bottom:0">
+          <span class="about-fact-label">Email</span>
+          <span class="about-fact-val" style="color:#2A6B47">hadeeraansari@gmail.com</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-tag">Skills</div>
+  <h2 class="section-title">What I bring to the table</h2>
+  <p class="section-sub">A blend of technical rigour and operational clarity — built across engineering, data, and delivery roles.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">📋</div>
+      <h3>Project Management</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Agile</span><span class="skill-tag">Scrum</span>
+        <span class="skill-tag">Kanban</span><span class="skill-tag">Jira</span>
+        <span class="skill-tag">Trello</span><span class="skill-tag">ClickUp</span>
+        <span class="skill-tag">Risk Management</span><span class="skill-tag">Roadmapping</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <h3>Data & Analytics</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span><span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Tableau</span><span class="skill-tag">MATLAB</span>
+        <span class="skill-tag">Statistical Analysis</span><span class="skill-tag">ML Basics</span>
+        <span class="skill-tag">Data Cleaning</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🧩</div>
+      <h3>Product & Business</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Product Lifecycle</span><span class="skill-tag">Business Analysis</span>
+        <span class="skill-tag">Requirements Gathering</span><span class="skill-tag">Process Optimization</span>
+        <span class="skill-tag">Stakeholder Mgmt</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛡️</div>
+      <h3>QA & Operations</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Test Planning</span><span class="skill-tag">UAT</span>
+        <span class="skill-tag">QA Documentation</span><span class="skill-tag">Bug Tracking</span>
+        <span class="skill-tag">Continuous Improvement</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-tag">Experience</div>
+  <h2 class="section-title">Where I've delivered</h2>
+  <p class="section-sub">Every role has made me sharper at bridging teams, data, and outcomes.</p>
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-date">Oct 2024<br>Jul 2025</div>
+      <div>
+        <div class="exp-role">Project Manager</div>
+        <div class="exp-company">Techvention · UAE (Remote) <span class="exp-badge">Full-time</span></div>
+        <ul class="exp-bullets">
+          <li><strong>95% client satisfaction</strong> delivering high-impact projects on time and within budget.</li>
+          <li>Led Agile/hybrid transition boosting team productivity by <strong>20%</strong>.</li>
+          <li>Built roadmaps in Jira, ClickUp, and Trello, improving task monitoring by <strong>30%</strong>.</li>
+          <li>Acted as QA Guardian, enforcing quality standards and continuous improvement.</li>
+          <li>Proactively managed risks, resolving issues before escalation under strict deadlines.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Jun 2024<br>Aug 2024</div>
+      <div>
+        <div class="exp-role">Data Scientist / Analyst Intern</div>
+        <div class="exp-company">Web3gle <span class="exp-badge">Internship</span></div>
+        <ul class="exp-bullets">
+          <li>Built ML models in Python to predict key business metrics.</li>
+          <li>Designed <strong>Tableau and Power BI</strong> dashboards for actionable stakeholder insights.</li>
+          <li>Automated data pipelines and conducted feature engineering to improve model accuracy.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Jul 2024<br>Sep 2024</div>
+      <div>
+        <div class="exp-role">Project Manager Intern</div>
+        <div class="exp-company">Techseeken <span class="exp-badge">Internship</span></div>
+        <ul class="exp-bullets">
+          <li>Delivered projects <strong>15% more efficiently</strong> in Agile and Waterfall environments.</li>
+          <li>Facilitated stakeholder meetings driving a <strong>20% increase in team productivity</strong>.</li>
+          <li>Built comprehensive documentation including timelines, risk registers, and resource tracking.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Dec 2020<br>Nov 2021</div>
+      <div>
+        <div class="exp-role">Freelance Project Manager</div>
+        <div class="exp-company">Upwork · Fiverr · Freelancer <span class="exp-badge">Freelance</span></div>
+        <ul class="exp-bullets">
+          <li>Managed global remote teams delivering product development and process optimization.</li>
+          <li>Applied Agile to maintain quality and on-time delivery for international clients.</li>
+          <li>Provided market research, cost-reduction, and process improvement strategies.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-tag">Projects</div>
+  <h2 class="section-title">Built to solve real problems</h2>
+  <p class="section-sub">Academic and side projects where engineering meets analytical thinking.</p>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">👁️</div>
+        <div class="project-type">Computer Vision</div>
+      </div>
+      <div class="project-body">
+        <h3>Machine Vision Car Segmentation</h3>
+        <p>Built an image segmentation pipeline for vehicle detection using Python and OpenCV. Applied computer vision techniques to produce structured, accurate outputs.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span><span class="tech-tag">OpenCV</span><span class="tech-tag">Computer Vision</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">⚙️</div>
+        <div class="project-type">Robotics & Control</div>
+      </div>
+      <div class="project-body">
+        <h3>Self-Balancing Robot</h3>
+        <p>Designed and implemented a PID-controlled self-balancing robot using Arduino. Demonstrated real-time feedback control and embedded systems design.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Arduino</span><span class="tech-tag">PID Control</span><span class="tech-tag">Embedded C</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🪖</div>
+        <div class="project-type">IoT & Safety</div>
+      </div>
+      <div class="project-body">
+        <h3>Multi-Functional Smart Helmet</h3>
+        <p>Developed a sensor-integrated safety helmet with real-time monitoring logic. Focused on hardware-software integration for practical safety applications.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Sensors</span><span class="tech-tag">Embedded Systems</span><span class="tech-tag">Hardware</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">📈</div>
+        <div class="project-type">Business Analysis</div>
+      </div>
+      <div class="project-body">
+        <h3>Tech Startup Case Study</h3>
+        <p>Conducted a full business analysis for a tech startup — evaluating market strategy, operational efficiency, and delivering structured strategic recommendations.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Business Analysis</span><span class="tech-tag">Market Research</span><span class="tech-tag">Strategy</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-tag">Contact</div>
+  <h2 class="section-title">Let's build something.</h2>
+  <p class="contact-sub">Open to remote roles in Project Management, Data Analytics, and AI-adjacent operations. Based in Lahore, available globally.</p>
+  <div class="contact-links">
+    <a href="mailto:hadeeraansari@gmail.com" class="contact-link">✉ hadeeraansari@gmail.com</a>
+    <a href="https://linkedin.com/in/hadeera-naseeb-a927551b3" target="_blank" class="contact-link">in LinkedIn Profile</a>
+  </div>
+  <div class="open-to">
+    <span class="open-badge">Project Management</span>
+    <span class="open-badge">Data Analytics</span>
+    <span class="open-badge">AI / Product Ops</span>
+    <span class="open-badge">Remote Preferred</span>
+  </div>
+</section>
+
+<footer>
+  © 2025 Hadeera Naseeb · Lahore, Pakistan · Built for remote opportunities
+</footer>
+
+</body>
+</html>
